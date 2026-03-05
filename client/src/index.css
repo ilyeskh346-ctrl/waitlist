@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* HSL Colors - Space separated for Tailwind opacity support */
+  /* Deep Navy/Royal Blue Background Base */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  /* Vibrant Blue/Cyan Primary */
+  --primary: 190 100% 50%; /* Bright Cyan */
+  --primary-foreground: 222 47% 11%;
+
+  /* Purple/Magenta Secondary/Accent */
+  --secondary: 270 100% 60%; /* Bright Purple */
+  --secondary-foreground: 210 40% 98%;
+
+  /* Muted/Card Backgrounds (Glassmorphism base) */
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 262 83% 58%;
+  --destructive: 0 84% 60%;
+  
+  /* Borders - Subtle */
+  --border: 217 33% 25%;
+  --ring: 190 100% 50%;
+
+  /* Font Configuration */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-body);
+    /* Deep gradient background */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 25%), 
+      radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.15), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight font-bold;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500;
+  }
+  
+  .glass-card {
+    @apply bg-background/40 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+  
+  .glow-effect {
+    box-shadow: 0 0 20px -5px var(--primary);
+  }
+}
